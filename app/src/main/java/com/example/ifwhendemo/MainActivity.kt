@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +39,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun BranchingScreen() {
     var symbol by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -50,8 +52,27 @@ fun BranchingScreen() {
 
         OutlinedTextField(
             value = symbol,
-            onValueChange = { symbol = it },
+            onValueChange = {
+                symbol = it
+                result = ""
+            },
             label = { Text("Введите букву") }
+        )
+
+        Button(
+            onClick = {
+                if (symbol.isBlank()) {
+                    result = "Введите букву"
+                }
+            },
+            modifier = Modifier.padding(top = 16.dp)
+        ) {
+            Text("Проверить")
+        }
+
+        Text(
+            text = result,
+            modifier = Modifier.padding(top = 20.dp)
         )
     }
 }
