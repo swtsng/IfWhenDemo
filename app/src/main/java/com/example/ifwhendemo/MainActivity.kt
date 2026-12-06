@@ -63,6 +63,11 @@ fun BranchingScreen() {
             onClick = {
                 if (symbol.isBlank()) {
                     result = "Введите букву"
+                } else {
+                    result = when (symbol.trim().lowercase()) {
+                        "d" -> "Это Дуб"
+                        else -> "Неизвестное растение"
+                    }
                 }
             },
             modifier = Modifier.padding(top = 16.dp)
